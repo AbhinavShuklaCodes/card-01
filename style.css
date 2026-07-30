@@ -1,0 +1,414 @@
+/* ==========================================================================
+   CSS VARIABLES & CORE RESET
+   ========================================================================== */
+:root {
+  --card-width: 360px;
+  --card-height: 720px;
+  --card-radius: 34px;
+
+  /* Front Colors */
+  --front-bg: linear-gradient(165deg, #04070D 0%, #08111E 50%, #050913 100%);
+  --front-accent-blue: #4A79FF;
+  --front-text-white: #FFFFFF;
+  
+  /* Back Colors */
+  --back-card-bg: #FFFFFF;
+  --back-page-bg: #F5F6F8;
+  --back-primary-blue: #1A56DB;
+  --back-divider-blue: #2563EB;
+  --back-text-dark: #1E293B;
+  --back-text-subtle: #64748B;
+  --back-icon-bg: #F3F4F7;
+  
+  /* Dynamics */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-speed: 0.8s;
+  
+  /* Shadows */
+  --card-shadow-dark: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(74, 121, 255, 0.15);
+  --card-shadow-light: 0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--back-page-bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  color: var(--back-text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   3D CARD SCENE & HOVER LIFT
+   ========================================================================== */
+.card-scene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Hide checkbox */
+.flip-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Outer Wrapper */
+.card-wrapper {
+  width: var(--card-width);
+  height: var(--card-height);
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+  cursor: pointer;
+  display: block;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+/* Smooth Lift on Hover */
+.card-wrapper:hover {
+  transform: translateY(-8px);
+}
+
+/* 3D Flipper Element */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform var(--transition-speed) var(--ease-smooth);
+}
+
+/* Card Flip Triggered ONLY on Click */
+.flip-checkbox:checked + .card-wrapper .card-inner {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* ==========================================================================
+   CARD FACES
+   ========================================================================== */
+.card-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--card-radius);
+  clip-path: inset(0 round var(--card-radius));
+  
+  /* Hardware Backface Hiding */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+/* FRONT FACE */
+.card-front {
+  background: var(--front-bg);
+  box-shadow: var(--card-shadow-dark);
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+}
+
+/* BACK FACE */
+.card-back {
+  background-color: var(--back-card-bg);
+  box-shadow: var(--card-shadow-light);
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+  padding: 36px 28px;
+  border: 1px solid #E2E8F0;
+}
+
+/* ==========================================================================
+   FRONT SIDE CONTENT
+   ========================================================================== */
+/* FULL CARD GEOMETRIC PATTERN BACKGROUND */
+.honeycomb-pattern-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.honeycomb-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px var(--front-accent-blue));
+}
+
+.front-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+  text-align: center;
+}
+
+.doctor-header {
+  padding: 0 24px;
+}
+
+.doctor-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--front-accent-blue);
+  letter-spacing: -0.2px;
+  margin-bottom: 6px;
+  text-shadow: 0 0 12px rgba(74, 121, 255, 0.3);
+}
+
+.doctor-designation {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--front-text-white);
+  opacity: 0.85;
+  letter-spacing: 0.3px;
+}
+
+/* Social Buttons */
+.social-links {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  z-index: 3;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--front-accent-blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+  box-shadow: 0 4px 12px rgba(74, 121, 255, 0.3);
+}
+
+.social-btn:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 121, 255, 0.6);
+  background-color: #5D88FF;
+}
+
+/* DOCTOR PHOTO PLACEHOLDER FRAME CONTAINER */
+.doctor-photo-frame {
+  margin-top: auto;
+  width: 85%;
+  height: 58%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1.5px dashed rgba(74, 121, 255, 0.4);
+  border-radius: 20px 20px 0 0;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.doctor-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Fallback slot when image is missing */
+.photo-placeholder-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--front-accent-blue);
+  opacity: 0.7;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   BACK SIDE CONTENT
+   ========================================================================== */
+.back-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* QR Code Display */
+.qr-wrapper {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 18px;
+  border: 2.5px solid var(--back-divider-blue);
+  padding: 8px;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.12);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.qr-img, .qr-fallback-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Back Header */
+.back-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.back-doctor-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--back-primary-blue);
+  margin-bottom: 4px;
+}
+
+.back-doctor-designation {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--back-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.blue-divider {
+  width: 42px;
+  height: 3px;
+  background-color: var(--back-divider-blue);
+  border-radius: 2px;
+  margin: 0 auto;
+}
+
+/* Contact Rows */
+.contact-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-style: normal;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--back-text-dark);
+  transition: transform 0.2s var(--ease-smooth);
+}
+
+.contact-row:hover {
+  transform: translateX(4px);
+}
+
+.contact-row-address {
+  align-items: flex-start;
+}
+
+.contact-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  background-color: var(--back-icon-bg);
+  color: var(--back-divider-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+}
+
+.contact-row:hover .contact-icon {
+  background-color: var(--back-divider-blue);
+  color: #FFFFFF;
+  transform: scale(1.1);
+}
+
+.contact-text {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--back-text-dark);
+}
+
+.back-footer-space {
+  margin-top: auto;
+  height: 20px;
+}
+
+/* ==========================================================================
+   FLIP BADGE
+   ========================================================================== */
+.flip-hint-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.light-badge {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--back-text-subtle);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 400px) {
+  :root {
+    --card-width: 92vw;
+    --card-height: 680px;
+  }
+  
+  .doctor-name {
+    font-size: 24px;
+  }
+  
+  .contact-text {
+    font-size: 12px;
+  }
+}
